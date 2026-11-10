@@ -14,3 +14,9 @@ target_include_directories(barsotion-icm45686
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/inc>
         $<INSTALL_INTERFACE:inc>
 )
+
+target_link_libraries(${PROJECT_NAME}
+    PUBLIC
+        gcc
+)
+
