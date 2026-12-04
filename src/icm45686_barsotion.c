@@ -2513,75 +2513,75 @@ int icm45686_read_fifo_packet(struct icm45686_desc *desc)
     }
 }
 
-int icm45686_get_accel_int16(struct icm45686_desc *desc, struct icm45686_xyz_int16 *raw_la)
+int icm45686_get_accel_int16(struct icm45686_desc *desc, int16_t raw_la[])
 {
     if (desc == NULL || raw_la == NULL) return 1;
     if (desc->hires_en != 0)
     {
-        raw_la->x = (int16_t)(desc->raw_accel.x >> 4);
-        raw_la->y = (int16_t)(desc->raw_accel.y >> 4);
-        raw_la->z = (int16_t)(desc->raw_accel.z >> 4);
+        raw_la[0] = (int16_t)(desc->raw_accel.x >> 4);
+        raw_la[1] = (int16_t)(desc->raw_accel.y >> 4);
+        raw_la[2] = (int16_t)(desc->raw_accel.z >> 4);
     }
     else
     {
-        raw_la->x = (int16_t)desc->raw_accel.x;
-        raw_la->y = (int16_t)desc->raw_accel.y;
-        raw_la->z = (int16_t)desc->raw_accel.z;
+        raw_la[0] = (int16_t)desc->raw_accel.x;
+        raw_la[1] = (int16_t)desc->raw_accel.y;
+        raw_la[2] = (int16_t)desc->raw_accel.z;
     }
     return 0;
 }
 
-int icm45686_get_accel_int32(struct icm45686_desc *desc, struct icm45686_xyz_int32 *raw_la)
+int icm45686_get_accel_int32(struct icm45686_desc *desc, int32_t raw_la[])
 {
     if (desc == NULL || raw_la == NULL) return 1;
-    raw_la->x = desc->raw_accel.x;
-    raw_la->y = desc->raw_accel.y;
-    raw_la->z = desc->raw_accel.z;
+    raw_la[0] = desc->raw_accel.x;
+    raw_la[1] = desc->raw_accel.y;
+    raw_la[2] = desc->raw_accel.z;
     return 0;
 }
 
-int icm45686_get_accel_float(struct icm45686_desc *desc, struct icm45686_xyz_float *accel)
+int icm45686_get_accel_float(struct icm45686_desc *desc, float accel[])
 {
 	if (desc == NULL || accel == NULL) return 1;
-	accel->x = (float)desc->raw_accel.x * desc->accel_conv_coef;
-	accel->y = (float)desc->raw_accel.y * desc->accel_conv_coef;
-	accel->z = (float)desc->raw_accel.z * desc->accel_conv_coef;
+	accel[0] = (float)desc->raw_accel.x * desc->accel_conv_coef;
+	accel[1] = (float)desc->raw_accel.y * desc->accel_conv_coef;
+	accel[2] = (float)desc->raw_accel.z * desc->accel_conv_coef;
 	return 0;
 }
 
-int icm45686_get_gyro_int16(struct icm45686_desc *desc, struct icm45686_xyz_int16 *raw_lg)
+int icm45686_get_gyro_int16(struct icm45686_desc *desc, int16_t raw_lg[])
 {
     if (desc == NULL || raw_lg == NULL) return 1;
     if (desc->hires_en != 0)
     {
-        raw_lg->x = (int16_t)(desc->raw_gyro.x >> 4);
-        raw_lg->y = (int16_t)(desc->raw_gyro.y >> 4);
-        raw_lg->z = (int16_t)(desc->raw_gyro.z >> 4);
+        raw_lg[0] = (int16_t)(desc->raw_gyro.x >> 4);
+        raw_lg[1] = (int16_t)(desc->raw_gyro.y >> 4);
+        raw_lg[2] = (int16_t)(desc->raw_gyro.z >> 4);
     }
     else
     {
-        raw_lg->x = (int16_t)desc->raw_gyro.x;
-        raw_lg->y = (int16_t)desc->raw_gyro.y;
-        raw_lg->z = (int16_t)desc->raw_gyro.z;
+        raw_lg[0] = (int16_t)desc->raw_gyro.x;
+        raw_lg[1] = (int16_t)desc->raw_gyro.y;
+        raw_lg[2] = (int16_t)desc->raw_gyro.z;
     }
     return 0;
 }
 
-int icm45686_get_gyro_int32(struct icm45686_desc *desc, struct icm45686_xyz_int32 *raw_lg)
+int icm45686_get_gyro_int32(struct icm45686_desc *desc, int32_t raw_lg[])
 {
     if (desc == NULL || raw_lg == NULL) return 1;
-    raw_lg->x = desc->raw_gyro.x;
-    raw_lg->y = desc->raw_gyro.y;
-    raw_lg->z = desc->raw_gyro.z;
+    raw_lg[0] = desc->raw_gyro.x;
+    raw_lg[1] = desc->raw_gyro.y;
+    raw_lg[2] = desc->raw_gyro.z;
     return 0;
 }
 
-int icm45686_get_gyro_float(struct icm45686_desc *desc, struct icm45686_xyz_float *gyro)
+int icm45686_get_gyro_float(struct icm45686_desc *desc, float gyro[])
 {
 	if (desc == NULL || gyro == NULL) return 1;
-	gyro->x = (float)desc->raw_gyro.x * desc->gyro_conv_coef;
-	gyro->y = (float)desc->raw_gyro.y * desc->gyro_conv_coef;
-	gyro->z = (float)desc->raw_gyro.z * desc->gyro_conv_coef;
+	gyro[0] = (float)desc->raw_gyro.x * desc->gyro_conv_coef;
+	gyro[1] = (float)desc->raw_gyro.y * desc->gyro_conv_coef;
+	gyro[2] = (float)desc->raw_gyro.z * desc->gyro_conv_coef;
 	return 0;
 }
 
