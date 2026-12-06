@@ -2593,3 +2593,62 @@ int icm45686_set_mclk_source(struct icm45686_desc *desc, enum OSC_ID_OVRD src)
 	return 0;
 }
 
+int icm45686_enable_external_clkin(struct icm45686_desc *desc)
+{
+	if (desc == NULL) return 1;
+    // Disable I3CSM STC
+    uint8_t dummy;
+    uint8_t data[2];
+    // data[0] = 0xA2;
+    // data[1] = 0x58;
+    // for (int i=0; i<1000; i++) asm volatile("");
+    // _ROE(_write_register(IREG_ADDR_15_8, data, 2));
+    // for (int i=0; i<2000; i++) asm volatile("");
+    // dummy = 0x70;
+    // _ROE(_write_register(IREG_DATA, &dummy, 1));
+    // for (int i=0; i<1000; i++) asm volatile("");
+    // data[0] = 0xA2;
+    // data[1] = 0x68;
+    // for (int i=0; i<1000; i++) asm volatile("");
+    // _ROE(_write_register(IREG_ADDR_15_8, data, 2));
+    // for (int i=0; i<1000; i++) asm volatile("");
+    // _ROE(_read_register(IREG_DATA, &dummy, 1));
+    // dummy = 0;
+    // for (int i=0; i<1000; i++) asm volatile("");
+    // _ROE(_write_register(IREG_ADDR_15_8, data, 2));
+    // for (int i=0; i<1000; i++) asm volatile("");
+    // _ROE(_write_register(IREG_DATA, &dummy, 1));
+    // for (int i=0; i<1000; i++) asm volatile("");
+    data[0] = 0xA5;
+    data[1] = 0x7B;
+    for (int i=0; i<1000; i++) asm volatile("");
+    _ROE(_write_register(IREG_ADDR_15_8, data, 2));
+    for (int i=0; i<1000; i++) asm volatile("");
+    _ROE(_read_register(IREG_DATA, &dummy, 1));
+    dummy &= 0xFC;
+    dummy |= 0x02;
+    for (int i=0; i<1000; i++) asm volatile("");
+    _ROE(_write_register(IREG_ADDR_15_8, data, 2));
+    for (int i=0; i<1000; i++) asm volatile("");
+    _ROE(_write_register(IREG_DATA, &dummy, 1));
+    data[0] = 0xA4;
+    data[1] = 0xA6;
+    for (int i=0; i<2000; i++) asm volatile("");
+    _ROE(_write_register(IREG_ADDR_15_8, data, 2));
+    for (int i=0; i<1000; i++) asm volatile("");
+    _ROE(_read_register(IREG_DATA, &dummy, 1));
+    dummy &= ~(3 << 5);
+    dummy |= (2 << 5);
+    for (int i=0; i<1000; i++) asm volatile("");
+    _ROE(_write_register(IREG_ADDR_15_8, data, 2));
+    for (int i=0; i<1000; i++) asm volatile("");
+    _ROE(_write_register(IREG_DATA, &dummy, 1));
+    for (int i=0; i<1000; i++) asm volatile("");
+    // _ROE(_read_register(RTC_CONFIG, &dummy, 1));
+    dummy = 0x06;
+    _ROE(_write_register(0x31, &dummy, 1));
+    dummy = 0x20;
+    _ROE(_write_register(RTC_CONFIG, &dummy, 1));
+	return 0;
+}
+

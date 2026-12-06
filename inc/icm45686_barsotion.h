@@ -266,6 +266,7 @@ int icm45686_get_gyro_int16(struct icm45686_desc *desc, int16_t raw_lg[]);
 int icm45686_get_gyro_int32(struct icm45686_desc *desc, int32_t raw_lg[]);
 int icm45686_get_gyro_float(struct icm45686_desc *desc, float gyro[]);
 int icm45686_set_mclk_source(struct icm45686_desc *desc, enum OSC_ID_OVRD src);
+int icm45686_enable_external_clkin(struct icm45686_desc *desc);
 
 #if defined(__cplusplus)
 }
